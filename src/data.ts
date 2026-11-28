@@ -78,6 +78,6 @@ export const BtnList: BtnListType[] = [
     link: "/contact",
     icon: "contact",
     newTab: false,
-    isLocked: true,
+    isLocked: false,
   },
 ];
