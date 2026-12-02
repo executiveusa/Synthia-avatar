@@ -5,6 +5,7 @@ import WizardModel from "@/components/models/Wizard";
 import Navigation from "@/components/navigation";
 import AlexNameplate from "@/components/AlexNameplate";
 import AgentAlexNFTCard from "@/components/AgentAlexNFTCard";
+import AgentChatDrawer from "@/components/AgentChatDrawer";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       </div>
       <AlexNameplate />
       <AgentAlexNFTCard />
+      <AgentChatDrawer mode="public" />
     </main>
   );
 }
