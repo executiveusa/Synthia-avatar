@@ -4,7 +4,7 @@ import { useAvatarContext } from "@/context/AvatarContext";
 import AgentChatDrawer from "@/components/AgentChatDrawer";
 import OntologyGraphView from "@/components/OntologyGraphView";
 
-const DASHBOARD_CODE = process.env.NEXT_PUBLIC_INVITE_CODE ?? "kupuri2006";
+const DASHBOARD_CODE = process.env.NEXT_PUBLIC_INVITE_CODE ?? "";
 
 const tracks = [
   { label: "Bosque (predeterminado)", path: "/audio/birds39-forest-20772.mp3" },
@@ -20,7 +20,7 @@ function Dashboard() {
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    if (input === DASHBOARD_CODE) {
+    if (DASHBOARD_CODE !== "" && input === DASHBOARD_CODE) {
       setUnlocked(true);
       setError(false);
     } else {
