@@ -18,6 +18,7 @@ export default function Home() {
         fill
         className="-z-50 w-full h-full object-cover object-center opacity-50"
       />
+      <h1 className="sr-only">Alex — Agente Creativo Personal de Ivette Milo · KUPURI Media</h1>
       <div className="w-full h-screen">
         <Navigation />
         <RenderModel>
