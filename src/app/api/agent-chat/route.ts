@@ -175,7 +175,25 @@ function replyMentor(userText: string): { reply: string; cited: string[]; domain
   };
 }
 
+// Best-effort per-instance limiter for the public chat: 20 requests per minute per IP.
+const hits = new Map<string, { n: number; t: number }>();
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const h = hits.get(ip);
+  if (!h || now - h.t > 60_000) {
+    hits.set(ip, { n: 1, t: now });
+    if (hits.size > 5000) hits.clear();
+    return false;
+  }
+  h.n += 1;
+  return h.n > 20;
+}
+
 export async function POST(req: NextRequest) {
+  const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  if (rateLimited(ip)) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
   try {
     const body = (await req.json()) as { mode?: "public" | "mentor"; messages?: ChatMessage[] };
     const mode = body.mode === "mentor" ? "mentor" : "public";
