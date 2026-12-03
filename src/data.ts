@@ -61,6 +61,26 @@ export const projectsData: ProjectListType[] = [
     sourceLink: "https://tecitodelaverdad.vercel.app/",
     techStack: ["Marca", "Dirección de Arte", "Web"],
   },
+  {
+    id: 7,
+    name: "Breathe International",
+    subHeading: "Real Estate & Hospitalidad · Zanzíbar, Tanzania",
+    description:
+      "Portada interactiva y narrativa editorial frente al Océano Índico para desarrollo residencial y hospitalidad internacional.",
+    demoLink: "https://breatheinternational-delta.vercel.app/en",
+    sourceLink: "https://kupurimediacreativo-j9wg.vercel.app/es/proyectos/breathe-international/",
+    techStack: ["Estrategia Creativa", "Real Estate", "Web Interactiva"],
+  },
+  {
+    id: 8,
+    name: "Sweet Psilocybe",
+    subHeading: "Universo Botánico 3D · Pacífico Noroeste (18+)",
+    description:
+      "Portal inmersivo 3D enfocado en educación micológica y mercancía responsable con dirección visual atmosférica.",
+    demoLink: "https://sweetpsilocybe.com/",
+    sourceLink: "https://kupurimediacreativo-j9wg.vercel.app/es/proyectos/sweet-psilocybe/",
+    techStack: ["Dirección Creativa", "WebGL 3D", "Marca"],
+  },
 ];
 
 export const BtnList: BtnListType[] = [
