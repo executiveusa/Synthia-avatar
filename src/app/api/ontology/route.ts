@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import ontologyData from "../../../../data/alex-ontology.json";
 
-const OWNER_CODE = process.env.DASHBOARD_CODE ?? process.env.NEXT_PUBLIC_INVITE_CODE ?? "kupuri2006";
+const OWNER_CODE = process.env.DASHBOARD_CODE ?? process.env.NEXT_PUBLIC_INVITE_CODE ?? "";
 
 export async function GET(req: NextRequest) {
   const mode = req.nextUrl.searchParams.get("mode") ?? "public";
   const providedCode = req.headers.get("x-dashboard-code") ?? "";
-  const isOwner = mode === "owner" && providedCode === OWNER_CODE;
+  const isOwner = mode === "owner" && OWNER_CODE !== "" && providedCode === OWNER_CODE;
 
   if (mode === "owner" && !isOwner) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });

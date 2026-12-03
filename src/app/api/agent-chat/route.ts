@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import ontologyData from "../../../../data/alex-ontology.json";
 
-const OWNER_CODE = process.env.DASHBOARD_CODE ?? process.env.NEXT_PUBLIC_INVITE_CODE ?? "kupuri2006";
+const OWNER_CODE = process.env.DASHBOARD_CODE ?? process.env.NEXT_PUBLIC_INVITE_CODE ?? "";
 const IVETTE_WHATSAPP = "525522570160";
 
 interface ChatMessage {
@@ -181,7 +181,7 @@ export async function POST(req: NextRequest) {
     const mode = body.mode === "mentor" ? "mentor" : "public";
     const providedCode = req.headers.get("x-dashboard-code") ?? "";
 
-    if (mode === "mentor" && providedCode !== OWNER_CODE) {
+    if (mode === "mentor" && (!OWNER_CODE || providedCode !== OWNER_CODE)) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
