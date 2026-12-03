@@ -5,6 +5,7 @@ import WizardModel from "@/components/models/Wizard";
 import Navigation from "@/components/navigation";
 import AlexNameplate from "@/components/AlexNameplate";
 import AgentAlexNFTCard from "@/components/AgentAlexNFTCard";
+import AgentChatDrawer from "@/components/AgentChatDrawer";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         fill
         className="-z-50 w-full h-full object-cover object-center opacity-50"
       />
+      <h1 className="sr-only">Alex — Agente Creativo Personal de Ivette Milo · KUPURI Media</h1>
       <div className="w-full h-screen">
         <Navigation />
         <RenderModel>
@@ -25,6 +27,7 @@ export default function Home() {
       </div>
       <AlexNameplate />
       <AgentAlexNFTCard />
+      <AgentChatDrawer mode="public" />
     </main>
   );
 }

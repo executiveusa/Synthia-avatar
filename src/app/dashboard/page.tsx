@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useAvatarContext } from "@/context/AvatarContext";
+import AgentChatDrawer from "@/components/AgentChatDrawer";
+import OntologyGraphView from "@/components/OntologyGraphView";
 
 const DASHBOARD_CODE = process.env.NEXT_PUBLIC_INVITE_CODE ?? "kupuri2006";
 
@@ -68,11 +70,16 @@ function Dashboard() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-start p-8 space-y-8 max-w-2xl mx-auto">
+    <main className="flex min-h-screen flex-col items-start p-6 sm:p-8 space-y-8 max-w-4xl mx-auto">
       <div className="w-full flex items-center justify-between border-b border-accent/20 pb-4">
-        <h1 className="text-accent text-2xl font-bold tracking-widest">
-          DASHBOARD
-        </h1>
+        <div>
+          <h1 className="text-accent text-2xl font-bold tracking-widest">
+            ALEX · CENTRO DE ESTRATEGIA
+          </h1>
+          <p className="text-muted text-xs mt-1">
+            Ivette Milo · KUPURI Media + Espacio Personal Separado
+          </p>
+        </div>
         <button
           onClick={() => setUnlocked(false)}
           className="text-muted text-xs hover:text-accent transition-colors"
@@ -80,6 +87,12 @@ function Dashboard() {
           Salir
         </button>
       </div>
+
+      {/* Alex Mentor & Cofounder Chat */}
+      <AgentChatDrawer mode="mentor" dashboardCode={input || DASHBOARD_CODE} />
+
+      {/* Interactive SQLite Ontology Knowledge Graph */}
+      <OntologyGraphView dashboardCode={input || DASHBOARD_CODE} />
 
       {/* Music section */}
       <section className="custom-bg rounded-lg p-6 w-full space-y-4">
